@@ -1,0 +1,47 @@
+
+.schema-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__form {
+    display: grid;
+    grid-template-columns: 1fr 110px auto;
+    gap: 6px;
+
+    input,
+    select {
+      min-width: 0;
+      height: 32px;
+      padding: 0 9px;
+
+      background: var(--surface-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+
+      &:focus {
+        border-color: var(--accent-color);
+      }
+    }
+
+    button {
+      padding: 0 12px;
+      border: none;
+      border-radius: 5px;
+      background: var(--accent-color);
+      color: rgb(49, 27, 192);
+      font-size: 12px;
+      cursor: pointer;
+    }
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+}

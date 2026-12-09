@@ -1,0 +1,118 @@
+
+.file-item {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &--selected {
+    background-color: #f7f9fd;
+    border-color: #e5eaf3;
+
+    .file-item__select {
+      color: #2457c5;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #98a2b3;
+    cursor: pointer;
+
+    &:hover {
+      background: #eef1f6;
+      color: #344054;
+    }
+  }
+
+  &__select {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    padding: 5px 3px;
+    border: none;
+    background: transparent;
+    color: #475467;
+    text-align: left;
+    cursor: pointer;
+
+    svg {
+      flex-shrink: 0;
+      color: #3978d5;
+    }
+  }
+
+  &__name {
+    overflow: hidden;
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: #eef1f6;
+    color: #667085;
+    font-size: 10px;
+  }
+
+  &__delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #98a2b3;
+    opacity: 0;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+      background: #feecec;
+      color: #dc3545;
+    }
+  }
+
+  &:hover {
+    .file-item__delete {
+      opacity: 1;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+  }
+}

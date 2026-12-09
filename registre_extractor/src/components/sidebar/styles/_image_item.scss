@@ -1,0 +1,125 @@
+
+.image-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:hover {
+    background-color: #f5f7fb;
+
+    .image-item__delete {
+      opacity: 1;
+    }
+  }
+
+  &--selected {
+    background-color: #eef4ff;
+    border-color: #d5e3ff;
+
+    .image-item__name {
+      color: #2457c5;
+    }
+  }
+
+  &__select {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  &__thumbnail {
+    width: 38px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #e9edf5;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  &__name {
+    overflow: hidden;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__status,
+  &__row-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #667085;
+    font-size: 10px;
+  }
+
+  &__status--completed {
+    color: #16845b;
+  }
+
+  &__status--processing {
+    color: #2563eb;
+  }
+
+  &__status--error {
+    color: #dc3545;
+  }
+
+  &__status-icon--processing {
+    animation: image-item-spin 1s linear infinite;
+  }
+
+  &__delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #98a2b3;
+    opacity: 0;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+      background-color: #feecec;
+      color: #dc3545;
+    }
+  }
+}
+
+@keyframes image-item-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

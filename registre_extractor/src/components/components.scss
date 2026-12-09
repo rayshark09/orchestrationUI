@@ -1,0 +1,12 @@
+@use "./sidebar/styles/file_item";
+@use "./sidebar/styles/file_list";
+@use "./sidebar/styles/file_modal";
+@use "./sidebar/styles/image_item";
+@use "./sidebar/styles/image_list";
+@use "./sidebar/styles/sidebar";
+@use "./Layout/styles/app_layout";
+@use "./Layout/styles/main_content";
+@use "./extraction/styles/extraction_composer";
+@use "./extraction/styles/schema_field";
+@use "./extraction/styles/schema_builder";
+@use "./extraction/styles/image_uploader";
