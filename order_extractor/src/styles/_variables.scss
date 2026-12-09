@@ -1,0 +1,38 @@
+// Couleurs
+$color-bg: #ffffff;
+$color-bg-subtle: #f1f4f2; // sidebar, message reçu
+$color-bg-selected: #dce7e1; // élément actif
+$color-bg-sent: #dcefe4; // message envoyé
+$color-text: #1c2420;
+$color-text-muted: #4c5a53;
+$color-border: #dde3e0;
+$color-border-input: #cfd8d3;
+$color-primary: #17603f;
+$color-primary-hover: #0d3d28;
+$color-success-bg: #e1f1e8;
+$color-success-text: #0f4a30;
+$color-error-bg: #fbe9dc;
+$color-error-text: #7a3306;
+
+// Typographie
+$font-family: 'IBM Plex Sans', system-ui, sans-serif;
+$font-size-sm: 12px;
+$font-size-md: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 20px;
+$line-height: 1.5;
+
+// Espacements
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+
+// Rayons
+$radius-md: 8px;
+$radius-lg: 14px;
+
+// Contrôles
+$control-height: 44px;
