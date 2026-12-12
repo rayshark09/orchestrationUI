@@ -16,7 +16,7 @@ function SchemaField({ name, type, onRemove, disableTrash }: SchemaFieldProps) {
         <span className="schema-field__name">{name}</span>
         <span className="schema-field__type">{type}</span>
       </div>
-
+ 
       <button
         type="button"
         className="schema-field__remove"
@@ -25,8 +25,9 @@ function SchemaField({ name, type, onRemove, disableTrash }: SchemaFieldProps) {
         title="Supprimer"
         disabled={disableTrash}
       >
-        <Trash2 size={15}></Trash2>
+        {!disableTrash && <Trash2 size={15}></Trash2>}
       </button>
+
     </div>
   );
 }

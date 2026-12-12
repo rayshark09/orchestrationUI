@@ -2,39 +2,57 @@
 .schema-builder {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.4rem;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  &::before {
+    content: "Schéma des colonnes";
+    display: block;
+    flex-shrink: 0;
+
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
 
   &__form {
     display: grid;
-    grid-template-columns: 1fr 110px auto;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) 85px auto;
+    gap: 0.35rem;
+
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
 
     input,
     select {
       min-width: 0;
-      height: 32px;
-      padding: 0 9px;
+      height: 29px;
+      padding: 0 0.45rem;
 
-      background: var(--surface-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 5px;
+      color: var(--color-text);
+      background: var(--color-surface-input);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
 
-      color: var(--text-primary);
-      font-size: 12px;
-      outline: none;
-
-      &:focus {
-        border-color: var(--accent-color);
-      }
+      font-family: inherit;
+      font-size: 0.75rem;
     }
 
     button {
-      padding: 0 12px;
-      border: none;
-      border-radius: 5px;
-      background: var(--accent-color);
-      color: rgb(49, 27, 192);
-      font-size: 12px;
+      height: 29px;
+      padding: 0 0.55rem;
+
+      color: var(--color-text);
+      background: var(--color-surface-raised);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+
+      font-size: 0.72rem;
+      white-space: nowrap;
       cursor: pointer;
     }
   }
@@ -42,6 +60,20 @@
   &__fields {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 0.3rem;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    max-height: 140px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 3px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-dashed) transparent;
   }
 }

@@ -34,7 +34,7 @@ export const selectSelectedFile = createSelector(
 export const selectSelectedImage = createSelector(
   [selectSelectedFile, selectSelectedImageId],
   (file, selectedImageId) => {
-    if (!selectedImageId || !file) return;
+    if (!selectedImageId || !file) return null;
     const image = file.images.find((image) => image.id === selectedImageId) ?? null
     return image
   }

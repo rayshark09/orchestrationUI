@@ -27,7 +27,7 @@ function SchemaBuilder({
   const handleAddColumn = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const name = columnName.trim();
+    const name = columnName.trim().toLocaleLowerCase();
 
     if (!name) return;
 

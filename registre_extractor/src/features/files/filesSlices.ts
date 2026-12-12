@@ -5,6 +5,7 @@ import { MAX_FILES } from "./filesConstants";
 
 import type {
   FileImage,
+  FileSchema,
   FileItem,
   FilesState,
   ExtractedRow,
@@ -50,7 +51,7 @@ const _files2: FileItem = {
  * État initial du slice des fichiers.
  */
 const initialState: FilesState = {
-  items: [_files1, _files2],
+  items: [],
   selectedFileId: null,
   selectedImageId: null
 };
@@ -117,6 +118,22 @@ const filesSlice = createSlice({
       )) {
         state.selectedFileId = fileId;
       }
+    },
+    updateFileSchema(
+      state,
+      action: PayloadAction<{
+        fileId: string;
+        schema: FileSchema;
+      }>
+    ) {
+      const file = state.items.find(
+        (item) => item.id === action.payload.fileId
+      );
+
+      if (!file) return;
+
+      file.schema = action.payload.schema;
+      file.updatedAt = new Date().toISOString();
     },
     /**
      * selectionne une image à partir de son identifiant ainsi ue celui du fichier
@@ -253,6 +270,7 @@ const filesSlice = createSlice({
 export const {
   addFile,
   removeFile,
+  updateFileSchema,
   selectFile,
   selectImage,
   addImages,

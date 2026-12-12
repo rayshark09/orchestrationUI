@@ -1,6 +1,7 @@
 
 import { Group, Panel, Separator } from "react-resizable-panels";
 import Sidebar from "../sidebar/Sidebar";
+import MainContent from "./MainContent";
 
 function AppLayout() {
   return (
@@ -22,37 +23,7 @@ function AppLayout() {
           defaultSize="1fr"
           minSize="400px"
         >  
-            <Group orientation="vertical">
-              <Panel
-                id="datatable"
-                defaultSize="70"
-                minSize="60"
-                maxSize="90"
-              >
-                  <section className="app-layout__main">
-                      {/* La zone de travail sera intégrée ici */}
-                      <div className="app-layout__placeholder">
-                      Zone de travail
-                      </div>
-                  </section>
-              </Panel>
-              
-                <Separator className="app-layout__separator app-layout__separator--vertical" />
-            
-              <Panel
-                id="import"
-                defaultSize="30"
-                minSize="10"
-                maxSize="40"
-              >
-                  <section className="app-layout__main">
-                      {/* La zone de travail sera intégrée ici */}
-                      <div className="app-layout__placeholder">
-                      Zone de travail
-                      </div>
-                  </section>
-              </Panel>
-            </Group>
+            <MainContent></MainContent>
         </Panel>
       </Group>
     </main>
