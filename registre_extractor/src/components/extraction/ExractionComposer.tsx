@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { Trash2 } from "lucide-react";
@@ -14,7 +14,6 @@ import {
 
 import {
   selectSelectedFileId,
-  selectSelectedImageId,
   selectSelectedFileSchema,
   selectSelectedFileImageCount,
 } from "../../features/files/filesSelectors";
@@ -30,7 +29,7 @@ import ImageUploader from "./ImageUploader";
 import SchemaBuilder from "./SchemaBuilder";
 
 // URL provisoire : à remplacer par l'URL de ta Lambda.
-const API_URL = "https://exemple.com";
+const API_URL = "http://localhost:8000/extract";
 
 interface LambdaResponse {
   schema: {
@@ -142,31 +141,6 @@ function validateReturnedSchema(
 }
 
 
-
-
-const simulateApiCall = (success: boolean): Promise<LambdaResponse> => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-
-      if (!success) {
-        reject(new Error("Erreur serveur"));
-        return;
-      }
-
-      resolve({
-        schema: [
-          { header: "nom", type: "string" },
-          { header: "age", type: "number" },
-        ],
-        rows: [
-          { nom: "Ali", age: 25 },
-          { nom: "Fatou", age: 30 },
-        ],
-      });
-    }, 2000);
-  });
-};
-
 function ExtractionComposer() {
   const dispatch = useAppDispatch();
 
@@ -256,28 +230,26 @@ function ExtractionComposer() {
     );
 
     try {
-    //   const imageBase64 = await fileToBase64(originalFile);
-
-    //   const response = await fetch(API_URL, {
-    //     method: "POST",
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify({
-    //       image: imageBase64,
-    //       schema,
-    //     }),
-    //   });
+      const imageBase64 = await fileToBase64(originalFile);
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          image_base64: imageBase64,
+          mime_type: "image/jpeg",
+          schema: currentSchema,
+        }),
+      });
     
-    //   if (!response.ok) {
-        //     throw new Error(
-            //       `Erreur serveur : ${response.status} ${response.statusText}`
-            //     );
-            //   }
+      if (!response.ok) {
+            throw new Error(
+                  `Erreur serveur : ${response.status} ${response.statusText}`
+                );
+              }
             
-            //   const result: unknown = await response.json();
-      const response = await simulateApiCall(true)
-      const result = response
+      const result: unknown = await response.json();
             
       if (!isLambdaResponse(result)) {
         throw new Error("La réponse de la Lambda possède un format invalide.");
