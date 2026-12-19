@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { Trash2 } from "lucide-react";
@@ -32,10 +32,7 @@ import SchemaBuilder from "./SchemaBuilder";
 const API_URL = "http://localhost:8000/extract";
 
 interface LambdaResponse {
-  schema: {
-    header: string;
-    type: ColumnType;
-  }[];
+  schema: Record<string, unknown>;
   rows: ExtractedRow[];
 }
 
@@ -85,20 +82,20 @@ function isLambdaResponse(data: unknown): data is LambdaResponse {
 
   const result = data as Record<string, unknown>;
 
-  if (!Array.isArray(result.schema) || !Array.isArray(result.rows)) {
+  if (!Array.isArray(result.rows)) {
     return false;
   }
+  const schema = result?.schema as Record<string, unknown>
+  if(!schema) return false;
 
-  const validSchema = result.schema.every((column) => {
-    if (!column || typeof column !== "object") return false;
 
-    const item = column as Record<string, unknown>;
+  const validSchema = Object.entries(schema).every(([header, type]) => {
 
     return (
-      typeof item.header === "string" &&
-      item.header.trim().length > 0 &&
-      typeof item.type === "string" &&
-      columnTypes.includes(item.type as ColumnType)
+      typeof header === "string" &&
+      header.trim().length > 0 &&
+      typeof type === "string" &&
+      columnTypes.includes(type as ColumnType)
     );
   });
 
@@ -118,25 +115,21 @@ function isLambdaResponse(data: unknown): data is LambdaResponse {
  */
 function validateReturnedSchema(
   expected: FileSchema,
-  received: LambdaResponse["schema"]
+  received: Record<string, unknown>
 ): boolean {
   const expectedEntries = Object.entries(expected);
+  const receivedEntries = Object.entries(received);
 
-  if (expectedEntries.length !== received.length) return false;
+  // Vérifier que les deux schémas ont le même nombre de propriétés
+  if (expectedEntries.length !== receivedEntries.length) {
+    return false;
+  }
 
-  const receivedHeaders = new Set(
-    received.map((column) => column.header)
-  );
+  // Vérifier que chaque clé existe et que son type correspond
+  return expectedEntries.every(([key, expectedType]) => {
+    const receivedType = received[key];
 
-  // Vérifie les doublons dans les colonnes retournées.
-  if (receivedHeaders.size !== received.length) return false;
-
-  return expectedEntries.every(([header, type]) => {
-    const column = received.find(
-      (item) => item.header.toLowerCase() === header.toLowerCase()
-    );
-
-    return column?.type.toLowerCase() === type.toLowerCase();
+    return receivedType === expectedType;
   });
 }
 
@@ -158,7 +151,9 @@ function ExtractionComposer() {
   const [isExtracting, setIsExtracting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-
+  useEffect(()=>{
+    setCurrentSchema(schema)
+  }, [fileId, schema])
   /**
    * Enregistre l'image et son fichier original.
    */
@@ -208,6 +203,7 @@ function ExtractionComposer() {
     }
 
     const originalFile = file
+    const mime_type = file?.type
 
     if (!originalFile) {
       setErrorMessage(
@@ -238,7 +234,7 @@ function ExtractionComposer() {
         },
         body: JSON.stringify({
           image_base64: imageBase64,
-          mime_type: "image/jpeg",
+          mime_type: mime_type,
           schema: currentSchema,
         }),
       });
@@ -250,6 +246,7 @@ function ExtractionComposer() {
               }
             
       const result: unknown = await response.json();
+      console.log(result)
             
       if (!isLambdaResponse(result)) {
         throw new Error("La réponse de la Lambda possède un format invalide.");
