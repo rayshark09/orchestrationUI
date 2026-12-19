@@ -29,7 +29,7 @@ import ImageUploader from "./ImageUploader";
 import SchemaBuilder from "./SchemaBuilder";
 
 // URL provisoire : à remplacer par l'URL de ta Lambda.
-const API_URL = "http://localhost:8000/extract";
+const API_URL = "https://registre-extractor.fastapicloud.dev/extract";
 
 interface LambdaResponse {
   schema: Record<string, unknown>;
